@@ -67,12 +67,12 @@ export const Header = () => {
           </Box>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <a
             href={`tel:+38${config.phone}`}
-            className="flex items-center gap-[8px] no-underline">
-            <PhoneIcon sx={{ fontSize: 22, color: '#00B3DC' }} />
-              <span className="bg-gradient-to-r from-[#00B3DC] to-[#7FE3FF] bg-clip-text text-[20px] font-bold text-transparent">
+            className="flex items-center gap-[6px] sm:gap-[8px] no-underline">
+            <PhoneIcon sx={{ fontSize: 22, color: '#00B3DC', display: { xs: 'none', sm: 'block' } }} />
+              <span className="whitespace-nowrap bg-gradient-to-r from-[#00B3DC] to-[#7FE3FF] bg-clip-text text-[17px] sm:text-[20px] font-bold text-transparent">
                 {config.phone}
               </span>
           </a>

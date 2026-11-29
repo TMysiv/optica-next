@@ -74,7 +74,7 @@ export const Footer = () => {
               ))}
             </Box>
 
-            <Box className="flex justify-center gap-[16px] mb-[24px]">
+            <Box className="flex flex-wrap justify-center gap-x-[16px] gap-y-[8px] mb-[24px]">
               {socials.map(({ label, href }) => <SocialLink key={href} label={label} href={href} className="text-white/50 text-[13px]" />)}
             </Box>
 
