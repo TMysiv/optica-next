@@ -12,7 +12,7 @@ import { homeFaqs } from '@/lib/homeFaq';
 
 export const metadata: Metadata = pageMetadata({
   title: `Оптичний інтернет Укртелеком GPON — від ${config.internetPrice} грн/міс`,
-  description: `Домашній оптичний інтернет GPON від Укртелеком: до 1 Гбіт/с, мережа працює до 96 годин без світла, ціна фіксована на 2 роки. Тарифи від ${config.internetPrice} грн/міс.`,
+  description: `Домашній оптичний інтернет GPON від провайдера Укртелеком: до 1 Гбіт/с, мережа працює до 96 годин без світла, ціна фіксована на 2 роки. Тарифи від ${config.internetPrice} грн/міс.`,
   path: '/',
   imageAlt: 'Підключити GPON інтернет від Укртелеком',
 });
@@ -21,7 +21,7 @@ const schemaOrg = {
   '@context': 'https://schema.org',
   ...siteOrgSchema,
   url: `${config.domain}/`,
-  description: 'Офіційний представник АТ «Укртелеком»: підключення оптичного інтернету GPON до 1 Гбіт/с по всій Україні. Енергонезалежна мережа до 96 годин.',
+  description: 'Офіційний представник інтернет-провайдера АТ «Укртелеком»: підключення оптичного інтернету GPON до 1 Гбіт/с по всій Україні. Енергонезалежна мережа до 96 годин.',
   brand: { '@type': 'Brand', name: 'Укртелеком' },
   areaServed: { '@type': 'Country', name: 'Ukraine' },
   hasOfferCatalog: {
