@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs/Breadcrumbs';
 
 const PATH = '/internet-bez-svitla';
 const URL = `${config.domain}${PATH}`;
+const UPDATED = { iso: '2026-12-09', label: '9 грудня 2026' };
 
 export const metadata: Metadata = pageMetadata({
   title: 'Інтернет без світла Укртелеком — енергонезалежний GPON',
@@ -70,6 +71,15 @@ const homeSteps = [
   { title: 'Перевірте заздалегідь', text: 'Підключіть обладнання до резервного джерела, поки світло є, і переконайтеся, що все працює.', href: '/blog/chek-lyst-internet-do-blekautu', link: 'Чек-лист до блекауту' },
 ];
 
+const powerbankHours = {
+  loads: [10, 15, 20],
+  rows: [
+    { capacity: '10 000 мА·год', wh: '≈ 37 Вт·год', hours: ['≈ 2,4 год', '≈ 1,6 год', '≈ 1,2 год'] },
+    { capacity: '20 000 мА·год', wh: '≈ 74 Вт·год', hours: ['≈ 4,8 год', '≈ 3,2 год', '≈ 2,4 год'] },
+    { capacity: '30 000 мА·год', wh: '≈ 111 Вт·год', hours: ['≈ 7,2 год', '≈ 4,8 год', '≈ 3,6 год'] },
+  ],
+};
+
 const faqs = [
   {
     question: 'Чи справді інтернет Укртелеком працює без світла?',
@@ -82,6 +92,26 @@ const faqs = [
   {
     question: 'Що потрібно, щоб інтернет працював удома під час блекауту?',
     answer: 'Резервне живлення для оптичного терміналу (ONT) і Wi-Fi роутера: павербанк із підтримкою потрібної напруги, міні-ДБЖ або зарядна станція. Час роботи залежить від ємності акумулятора та споживання обладнання.',
+  },
+  {
+    question: 'Чи працює Wi-Fi без світла?',
+    answer: 'Так, якщо роутер і оптичний термінал (ONT) мають резервне живлення. Сама оптична лінія Укртелеком до вашого будинку працює без світла, але Wi-Fi роздає роутер, тож без павербанка, міні-ДБЖ чи зарядної станції він вимкнеться разом зі світлом.',
+  },
+  {
+    question: 'Скільки протримається роутер від павербанка?',
+    answer: 'Залежить від ємності павербанка та споживання обладнання. Орієнтовно: павербанк на 20 000 мА·год живить роутер і ONT із загальним споживанням 10 Вт близько 4–5 годин, при 20 Вт — близько 2,5 години. Таблиця з розрахунком є на цій сторінці вище.',
+  },
+  {
+    question: 'Що буде, якщо світла немає понад 96 годин?',
+    answer: 'До 96 годин — це запас резервного живлення вузлів мережі GPON Укртелеком. Якщо відключення триває довше, робота мережі залежить від ситуації в конкретному районі та на конкретному вузлі. Точну інформацію за вашою адресою може надати служба підтримки Укртелеком.',
+  },
+  {
+    question: 'Що робити, якщо інтернет зник під час відключення світла?',
+    answer: 'Спершу перевірте, чи увімкнені роутер і оптичний термінал та чи не розрядилося резервне джерело. Якщо обладнання живиться, а на терміналі горить червоний індикатор LOS (немає оптичного сигналу), проблема на лінії — зверніться в службу підтримки Укртелеком.',
+  },
+  {
+    question: 'Чи працює телебачення MEGOGO без світла?',
+    answer: 'MEGOGO працює через інтернет, тому під час блекауту його можна дивитися, якщо є інтернет і живлення в пристрою: смартфона, планшета, ноутбука або телевізора з приставкою, підключених до резервного джерела.',
   },
   {
     question: 'Скільки коштує енергонезалежний інтернет Укртелеком?',
@@ -98,7 +128,18 @@ const articles = [
   { href: '/blog/gpon-chy-4g-pid-chas-blekautu', title: 'GPON чи 4G під час блекауту: що надійніше' },
   { href: '/blog/chek-lyst-internet-do-blekautu', title: 'Чек-лист: як підготувати домашній інтернет до блекауту' },
   { href: '/blog/yakyi-paverbank-abo-dbz-dlya-routera-i-ont', title: 'Який павербанк або ДБЖ підійде для роутера і ONT' },
+  { href: '/blog/skilky-pratsyuye-router-vid-paverbanka', title: 'Скільки працює роутер від павербанка: формула і таблиця' },
+  { href: '/blog/shcho-take-ont-i-navishcho-vin-potriben', title: 'Що таке ONT і навіщо він потрібен' },
 ];
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Інтернет без світла від Укртелеком',
+  url: URL,
+  inLanguage: 'uk',
+  dateModified: UPDATED.iso,
+};
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -133,6 +174,7 @@ export default function InternetBezSvitlaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
       {/* Hero */}
       <section style={{ background: 'radial-gradient(1100px 480px at 85% 0%, rgba(255,220,0,0.16), transparent 60%), rgba(0,0,0,0.18)' }}>
@@ -148,7 +190,10 @@ export default function InternetBezSvitlaPage() {
                 Інтернет без світла <span className="text-[#00B3DC]">від Укртелеком</span>
               </h1>
               <p className="mt-[18px] max-w-[540px] text-[17px] leading-[1.6] text-white/70 md:text-[18px]">
-                Інтернет, який працює без світла: оптична мережа GPON Укртелеком тримається до 96 годин без зовнішнього живлення.
+                Енергонезалежний інтернет: оптична мережа GPON Укртелеком працює до 96 годин без зовнішнього живлення. Тож інтернет під час відключення світла й блекауту лишається з вами, якщо роутер і термінал удома мають резервне живлення.
+              </p>
+              <p className="mt-[10px] text-[13px] text-white/45">
+                Оновлено: <time dateTime={UPDATED.iso}>{UPDATED.label}</time>
               </p>
 
               <dl className="mt-[28px] grid max-w-[520px] grid-cols-3 gap-[12px]">
@@ -239,7 +284,7 @@ export default function InternetBezSvitlaPage() {
       <section className="mx-auto max-w-[1170px] px-4 pt-[56px] md:pt-[80px]" aria-labelledby="home-title">
         <h2 id="home-title" className="text-[28px] font-extrabold md:text-[36px]">Що потрібно вдома, щоб інтернет працював без світла</h2>
         <p className="mb-[24px] mt-[8px] max-w-[720px] text-[16px] leading-[1.6] text-white/65">
-          Мережа працює, але роутеру й оптичному терміналу у квартирі теж потрібне живлення. Підготуватися можна за один вечір.
+          Мережа працює, але роутеру й оптичному терміналу у квартирі теж потрібне живлення. Щоб інтернет при відключенні світла не зникав, підготуйтеся заздалегідь — це можна зробити за один вечір.
         </p>
         <ol className="m-0 grid list-none grid-cols-1 gap-[16px] p-0 sm:grid-cols-2 lg:grid-cols-4">
           {homeSteps.map((s, i) => (
@@ -253,6 +298,47 @@ export default function InternetBezSvitlaPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mx-auto max-w-[1170px] px-4 pt-[56px] md:pt-[80px]" aria-labelledby="runtime-title">
+        <h2 id="runtime-title" className="text-[28px] font-extrabold md:text-[36px]">Скільки протримається роутер від павербанка</h2>
+        <p className="mb-[24px] mt-[8px] max-w-[720px] text-[16px] leading-[1.6] text-white/65">
+          Роутер і ONT разом зазвичай споживають 11–25 Вт, в енергозберігаючому режимі — 8–12 Вт. Реально з павербанка можна отримати приблизно 65% заявленої ємності. Орієнтовний час роботи:
+        </p>
+        <div className="overflow-x-auto rounded-[24px]" style={cardStyle}>
+          <table className="w-full min-w-[560px] border-collapse text-left">
+            <caption className="sr-only">Орієнтовний час роботи роутера й оптичного терміналу від павербанка</caption>
+            <thead>
+              <tr className="border-b border-white/10">
+                <th scope="col" className="px-[24px] py-[18px] text-[15px] font-bold">Павербанк</th>
+                {powerbankHours.loads.map((w) => (
+                  <th key={w} scope="col" className="px-[16px] py-[18px] text-[15px] font-bold">
+                    Споживання {w} Вт
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {powerbankHours.rows.map((row) => (
+                <tr key={row.capacity} className="border-b border-white/5 last:border-b-0">
+                  <th scope="row" className="px-[24px] py-[16px] text-[15px] font-semibold text-white/85">
+                    {row.capacity}
+                    <span className="block text-[13px] font-normal text-white/50">{row.wh}</span>
+                  </th>
+                  {row.hours.map((h, i) => (
+                    <td key={powerbankHours.loads[i]} className={`px-[16px] py-[16px] text-[15px] ${i === 0 ? 'font-semibold text-[#FFDC00]' : 'text-white/75'}`}>
+                      {h}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-[12px] text-[14px] leading-[1.6] text-white/50">
+          Це оцінка, а не гарантія: на холоді й зі старим павербанком час буде меншим. Формула та поради, як подовжити роботу, — у статті{' '}
+          <Link href="/blog/skilky-pratsyuye-router-vid-paverbanka" className="text-[#7FE3FF] underline-offset-4 hover:underline">скільки працює роутер від павербанка</Link>.
+        </p>
       </section>
 
       {/* Tariffs */}
